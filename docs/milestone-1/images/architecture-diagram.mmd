@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph Client["Client"]
+        Web["React SPA (Vite)"]
+    end
+
+    subgraph Backend["FastAPI Backend (modular monolith)"]
+        Auth["Auth Module\n(JWT, RBAC)"]
+        Profiles["Research Profile Module"]
+        Datasets["Publication & Patent\nIngestion Module"]
+    end
+
+    subgraph DB["PostgreSQL"]
+        Tables["users, research_profiles,\npublications, patents,\nassociation tables"]
+    end
+
+    subgraph External["External Data Sources"]
+        OpenAlex["OpenAlex API\n(publications)"]
+        PatentsView["PatentsView API\n(patents)"]
+    end
+
+    Web -- "JWT bearer / REST (JSON)" --> Auth
+    Web -- "JWT bearer / REST (JSON)" --> Profiles
+    Web -- "JWT bearer / REST (JSON)" --> Datasets
+
+    Auth --> Tables
+    Profiles --> Tables
+    Datasets --> Tables
+
+    Datasets -- "HTTPS" --> OpenAlex
+    Datasets -- "HTTPS (API key)" --> PatentsView

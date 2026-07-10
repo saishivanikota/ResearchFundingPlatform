@@ -9,8 +9,10 @@ backend/venv/
 # Environment Variables
 backend/.env
 
-# VS Code
+# IDE
+.claude/
 .vscode/
+.idea/
 
 # OS Files
 .DS_Store

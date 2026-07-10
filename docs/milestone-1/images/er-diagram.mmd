@@ -1,0 +1,71 @@
+erDiagram
+    USERS ||--o| RESEARCH_PROFILES : "has"
+    RESEARCH_PROFILES ||--o{ PROFILE_PUBLICATIONS : "links"
+    PUBLICATIONS ||--o{ PROFILE_PUBLICATIONS : "linked by"
+    RESEARCH_PROFILES ||--o{ PROFILE_PATENTS : "links"
+    PATENTS ||--o{ PROFILE_PATENTS : "linked by"
+
+    USERS {
+        int id PK
+        string full_name
+        string email UK
+        string password_hash
+        enum role
+        bool is_active
+        datetime created_at
+        datetime updated_at
+    }
+
+    RESEARCH_PROFILES {
+        int id PK
+        int user_id FK
+        string organization_name
+        string organization_type
+        text bio
+        string[] research_domains
+        string[] keywords
+        string[] technology_areas
+        datetime created_at
+        datetime updated_at
+    }
+
+    PUBLICATIONS {
+        int id PK
+        string title
+        string[] authors
+        text abstract
+        date publication_date
+        string venue
+        string doi
+        string source
+        string external_id UK
+        int citation_count
+        string url
+        datetime created_at
+    }
+
+    PATENTS {
+        int id PK
+        string title
+        string assignee
+        string[] inventors
+        date filing_date
+        date publication_date
+        string patent_number UK
+        string classification
+        string technology_domain
+        int citation_count
+        string source
+        string url
+        datetime created_at
+    }
+
+    PROFILE_PUBLICATIONS {
+        int profile_id FK
+        int publication_id FK
+    }
+
+    PROFILE_PATENTS {
+        int profile_id FK
+        int patent_id FK
+    }

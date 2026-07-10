@@ -1,17 +1,12 @@
-from app.database.database import (
-    engine,
-    DATABASE_HOST,
-    DATABASE_PORT,
-    DATABASE_NAME,
-    DATABASE_USER,
-)
-
 from sqlalchemy import text
 
-print("HOST :", DATABASE_HOST)
-print("PORT :", DATABASE_PORT)
-print("NAME :", DATABASE_NAME)
-print("USER :", DATABASE_USER)
+from app.core.config import settings
+from app.database.database import engine
+
+print("HOST :", settings.DATABASE_HOST)
+print("PORT :", settings.DATABASE_PORT)
+print("NAME :", settings.DATABASE_NAME)
+print("USER :", settings.DATABASE_USER)
 
 try:
     with engine.connect() as connection:
